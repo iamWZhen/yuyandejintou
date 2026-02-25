@@ -148,13 +148,6 @@ declare module 'astro:content' {
   collection: "articles";
   data: InferEntrySchema<"articles">
 } & { render(): Render[".md"] };
-"vol01-on-creation.md": {
-	id: "vol01-on-creation.md";
-  slug: "vol01-on-creation";
-  body: string;
-  collection: "articles";
-  data: InferEntrySchema<"articles">
-} & { render(): Render[".md"] };
 "vol02-ai-era.md": {
 	id: "vol02-ai-era.md";
   slug: "vol02-ai-era";
@@ -172,6 +165,13 @@ declare module 'astro:content' {
 "vol04-hamlet.md": {
 	id: "vol04-hamlet.md";
   slug: "vol04-hamlet";
+  body: string;
+  collection: "articles";
+  data: InferEntrySchema<"articles">
+} & { render(): Render[".md"] };
+"vol04-hamnet.md": {
+	id: "vol04-hamnet.md";
+  slug: "vol04-hamnet";
   body: string;
   collection: "articles";
   data: InferEntrySchema<"articles">
