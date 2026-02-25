@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({
+    params: { slug: note.slug },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await note.render();
+
+const formattedDate = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(note.data.date);
+---
+
+<BaseLayout title={note.data.title || '随想'}>
+  <div class="container">
+    <article class="note-article">
+      <header class="note-header">
+        <time class="note-date">{formattedDate}</time>
+        {note.data.title && <h1 class="note-title">{note.data.title}</h1>}
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="note-footer">
+        <a href="/notes" class="back-link">← 返回随想列表</a>
+      </footer>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .note-article {
+    padding: 3rem 0;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .note-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .note-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+
+  .note-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .back-link {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--text);
+  }
+</style>

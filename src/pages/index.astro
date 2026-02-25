@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import NoteCard from '../components/NoteCard.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+const allNotes = await getCollection('notes', ({ data }) => !data.draft);
+
+const latestArticles = allArticles
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+
+const latestNotes = allNotes
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 6);
+
+const now = new Date();
+const issueLabel = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`;
+---
+
+<BaseLayout>
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-meta">月刊 · {issueLabel}</div>
+      <h1 class="hero-title">语言的尽头</h1>
+      <p class="hero-desc">
+        关于科技、投资与生活的个人观察。<br />
+        在语言力所不及之处，记录仍在继续。
+      </p>
+    </section>
+
+    <!-- Latest Articles -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">长文</h2>
+        <a href="/articles" class="section-more">查看全部 →</a>
+      </div>
+      <div class="articles-list">
+        {
+          latestArticles.map((article) => (
+            <PostCard
+              title={article.data.title}
+              date={article.data.date}
+              slug={article.slug}
+              description={article.data.description}
+              issue={article.data.issue}
+              tags={article.data.tags}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Recent Notes -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">随想</h2>
+        <a href="/notes" class="section-more">查看全部 →</a>
+      </div>
+      <div class="notes-grid">
+        {
+          latestNotes.map((note) => (
+            <NoteCard
+              title={note.data.title}
+              date={note.data.date}
+              slug={note.slug}
+              preview={note.body.slice(0, 100)}
+              tags={note.data.tags}
+            />
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 5rem 0 4rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+
+  .hero-meta {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 2.2;
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+
+  .section {
+    margin-bottom: 5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--text);
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+
+  .section-more {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .section-more:hover {
+    color: var(--text);
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+</style>

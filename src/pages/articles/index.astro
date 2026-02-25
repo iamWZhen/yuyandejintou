@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+const articles = allArticles.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="长文">
+  <div class="container">
+    <div class="page-header">
+      <h1>长文</h1>
+      <p class="subtitle">深度思考与观察记录</p>
+    </div>
+    <div class="articles-list">
+      {
+        articles.map((article) => (
+          <PostCard
+            title={article.data.title}
+            date={article.data.date}
+            slug={article.slug}
+            description={article.data.description}
+            issue={article.data.issue}
+            tags={article.data.tags}
+          />
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,92 @@
+---
+interface Props {
+  title?: string;
+  date: Date;
+  slug: string;
+  preview: string;
+  tags?: string[];
+}
+
+const { title, date, slug, preview, tags } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat('zh-CN', {
+  month: 'numeric',
+  day: 'numeric',
+}).format(date);
+---
+
+<article class="note-card">
+  <div class="note-date">{formattedDate}</div>
+  {title ? <h3 class="note-title"><a href={`/notes/${slug}`}>{title}</a></h3> : null}
+  <p class="note-preview">
+    <a href={`/notes/${slug}`}>{preview}…</a>
+  </p>
+  {
+    tags && tags.length > 0 && (
+      <div class="note-tags">
+        {tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .note-card {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .note-card:hover {
+    background: var(--border);
+  }
+
+  .note-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+
+  .note-title {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .note-title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .note-preview {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .note-preview a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .note-preview a:hover {
+    color: var(--text);
+  }
+
+  .note-tags {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+    margin-top: 0.6rem;
+  }
+</style>

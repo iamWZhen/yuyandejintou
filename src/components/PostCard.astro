@@ -1,0 +1,96 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  slug: string;
+  description?: string;
+  issue?: string;
+  tags?: string[];
+}
+
+const { title, date, slug, description, issue, tags } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(date);
+---
+
+<article class="post-card">
+  <div class="post-meta">
+    <time>{formattedDate}</time>
+    {issue && <span class="issue-badge">{issue}</span>}
+  </div>
+  <h2 class="post-title">
+    <a href={`/articles/${slug}`}>{title}</a>
+  </h2>
+  {description && <p class="post-desc">{description}</p>}
+  {
+    tags && tags.length > 0 && (
+      <div class="post-tags">
+        {tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .post-card {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-card:last-child {
+    border-bottom: none;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.03em;
+  }
+
+  .issue-badge {
+    background: var(--bg-secondary);
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    font-size: 0.72rem;
+  }
+
+  .post-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .post-title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .post-title a:hover {
+    color: var(--accent);
+  }
+
+  .post-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+  }
+
+  .post-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import { getCollection } from 'astro:content';
+
+const allNotes = await getCollection('notes', ({ data }) => !data.draft);
+const notes = allNotes.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="随想">
+  <div class="container">
+    <div class="page-header">
+      <h1>随想</h1>
+      <p class="subtitle">日常灵感与片刻思考</p>
+    </div>
+    <div class="notes-grid">
+      {
+        notes.map((note) => (
+          <NoteCard
+            title={note.data.title}
+            date={note.data.date}
+            slug={note.slug}
+            preview={note.body.slice(0, 100)}
+            tags={note.data.tags}
+          />
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+</style>

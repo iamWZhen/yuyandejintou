@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await article.render();
+
+const formattedDate = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(article.data.date);
+---
+
+<BaseLayout title={article.data.title} description={article.data.description}>
+  <div class="container">
+    <article class="article">
+      <header class="article-header">
+        <div class="article-meta">
+          <time>{formattedDate}</time>
+          {article.data.issue && <span class="issue">{article.data.issue}</span>}
+        </div>
+        <h1 class="article-title">{article.data.title}</h1>
+        {
+          article.data.description && (
+            <p class="article-desc">{article.data.description}</p>
+          )
+        }
+        {
+          article.data.tags && article.data.tags.length > 0 && (
+            <div class="article-tags">
+              {article.data.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="article-footer">
+        <a href="/articles" class="back-link">← 返回长文列表</a>
+      </footer>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .article {
+    padding: 3rem 0;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  .article-header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  .issue {
+    background: var(--bg-secondary);
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    font-size: 0.72rem;
+  }
+
+  .article-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+
+  .article-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-family: var(--font-serif);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .article-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .article-footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .back-link {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--text);
+  }
+</style>
