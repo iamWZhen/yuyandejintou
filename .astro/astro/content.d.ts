@@ -141,9 +141,44 @@ declare module 'astro:content' {
 
 	type ContentEntryMap = {
 		"articles": {
+"vol01-bitcoin.md": {
+	id: "vol01-bitcoin.md";
+  slug: "vol01-bitcoin";
+  body: string;
+  collection: "articles";
+  data: InferEntrySchema<"articles">
+} & { render(): Render[".md"] };
 "vol01-on-creation.md": {
 	id: "vol01-on-creation.md";
   slug: "vol01-on-creation";
+  body: string;
+  collection: "articles";
+  data: InferEntrySchema<"articles">
+} & { render(): Render[".md"] };
+"vol02-ai-era.md": {
+	id: "vol02-ai-era.md";
+  slug: "vol02-ai-era";
+  body: string;
+  collection: "articles";
+  data: InferEntrySchema<"articles">
+} & { render(): Render[".md"] };
+"vol03-singapore.md": {
+	id: "vol03-singapore.md";
+  slug: "vol03-singapore";
+  body: string;
+  collection: "articles";
+  data: InferEntrySchema<"articles">
+} & { render(): Render[".md"] };
+"vol04-hamlet.md": {
+	id: "vol04-hamlet.md";
+  slug: "vol04-hamlet";
+  body: string;
+  collection: "articles";
+  data: InferEntrySchema<"articles">
+} & { render(): Render[".md"] };
+"vol05-running.md": {
+	id: "vol05-running.md";
+  slug: "vol05-running";
   body: string;
   collection: "articles";
   data: InferEntrySchema<"articles">
